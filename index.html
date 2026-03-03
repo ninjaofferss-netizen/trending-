@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TrendKart India</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>🔥 TrendKart India</h1>
+    <p>Trending Products at Smart Prices</p>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="images/kurti.jpg" alt="Designer Kurti">
+            <h2>Designer Cotton Kurti</h2>
+            <p>Premium quality cotton kurti for daily & office wear.</p>
+            <p class="price">₹899</p>
+            <button onclick="orderProduct('Designer Cotton Kurti', 899)">Order Now</button>
+        </div>
+
+        <div class="product">
+            <img src="images/coord.jpg" alt="Co-Ord Set">
+            <h2>Trendy Co-Ord Set</h2>
+            <p>Stylish and comfortable modern outfit.</p>
+            <p class="price">₹1399</p>
+            <button onclick="orderProduct('Trendy Co-Ord Set', 1399)">Order Now</button>
+        </div>
+
+        <div class="product">
+            <img src="images/jewellery.jpg" alt="Jewellery Set">
+            <h2>Fashion Jewellery Set</h2>
+            <p>Beautiful oxidised jewellery for special occasions.</p>
+            <p class="price">₹599</p>
+            <button onclick="orderProduct('Fashion Jewellery Set', 599)">Order Now</button>
+        </div>
+
+    </div>
+
+    <div id="orderForm" class="form-container" style="display:none;">
+        <h2>Complete Your Order</h2>
+        <form action="https://formsubmit.co/princebhai2014@gmail.com" method="POST">
+            <input type="hidden" name="Product" id="productName">
+            <input type="hidden" name="Price" id="productPrice">
+
+            <input type="text" name="Name" placeholder="Full Name" required>
+            <input type="text" name="Phone" placeholder="Phone Number" required>
+            <input type="email" name="Email" placeholder="Email Address" required>
+            <textarea name="Address" placeholder="Delivery Address" required></textarea>
+
+            <button type="submit">Place Order</button>
+        </form>
+    </div>
+
+<script>
+function orderProduct(name, price) {
+    document.getElementById("orderForm").style.display = "block";
+    document.getElementById("productName").value = name;
+    document.getElementById("productPrice").value = "₹" + price;
+    window.scrollTo(0, document.body.scrollHeight);
+}
+</script>
+
+</body>
+</html>
